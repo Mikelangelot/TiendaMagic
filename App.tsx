@@ -25,7 +25,7 @@ export default function App() {
   if (cargandoSplash) {
     return (
       <ImageBackground
-        source={require('./assets/Splash.png.jpg')} // Asegúrate de que coincida con el nombre de tu archivo
+        source={require('./assets/Splash.png.jpg')}
         style={styles.fondoPortada}
         resizeMode="cover"
       >
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   titulo: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#d4af37', // Dorado acorde al estilo Magic
+    color: '#d4af37',
     marginBottom: 10,
   },
   subtitulo: {

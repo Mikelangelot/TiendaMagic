@@ -9,15 +9,15 @@ import { tiendaStyles as styles } from '../styles/tienda.styles';
 
 const RAREZAS: (RarezaCarta | 'Todas')[] = ['Todas', 'Común', 'Infrecuente', 'Rara', 'Mítica'];
 
-export default function TiendaScreen() {
+interface TiendaProps {
+  onVerDetalle: (carta: CartaMagic) => void;
+}
+
+export default function TiendaScreen({ onVerDetalle }: TiendaProps) {
   const [busqueda, setBusqueda] = useState<string>('');
   const [rareza, setRareza] = useState<RarezaCarta | 'Todas'>('Todas');
 
   const cartasFiltradas = buscarCartas(busqueda, rareza);
-
-  const manejarSeleccion = (carta: CartaMagic) => {
-    Alert.alert(carta.nombre, carta.descripcion);
-  };
 
   const manejarCompraTemporal = (carta: CartaMagic) => {
     Alert.alert('Carrito', `Has seleccionado: ${carta.nombre}`);
@@ -60,7 +60,7 @@ export default function TiendaScreen() {
         renderItem={({ item }) => (
           <CartaItem
             carta={item}
-            onPress={manejarSeleccion}
+            onPress={onVerDetalle}
             onAdd={manejarCompraTemporal}
           />
         )}

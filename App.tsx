@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Alert } from 'react-native';
+import { CartProvider } from './src/context/CartContext';
 import { CartaMagic } from './src/types/carta';
 import SplashScreen from './src/screens/SplashScreen';
 import TiendaScreen from './src/screens/TiendaScreen';
@@ -16,26 +17,27 @@ export default function App() {
     return () => clearTimeout(temporizador);
   }, []);
 
-  if (pantalla === 'splash') {
-    return <SplashScreen />;
-  }
-
-  if (pantalla === 'detalle' && cartaSeleccionada) {
-    return (
-      <DetalleScreen
-        carta={cartaSeleccionada}
-        onVolver={() => setPantalla('tienda')}
-        onAdd={(carta) => Alert.alert('Carrito', `Añadida: ${carta.nombre}`)}
-      />
-    );
-  }
-
   return (
-    <TiendaScreen
-      onVerDetalle={(carta) => {
-        setCartaSeleccionada(carta);
-        setPantalla('detalle');
-      }}
-    />
+    <CartProvider>
+      {pantalla === 'splash' && <SplashScreen />}
+
+      {pantalla === 'detalle' && cartaSeleccionada && (
+        <DetalleScreen
+          carta={cartaSeleccionada}
+          onVolver={() => setPantalla('tienda')}
+          onAdd={(carta) => Alert.alert('Carrito', `Añadida: ${carta.nombre}`)}
+        />
+      )}
+
+      {pantalla === 'tienda' && (
+        <TiendaScreen
+          onAbrirCarrito={() => Alert.alert('Carrito', 'Abriendo carrito...')}
+          onVerDetalle={(carta) => {
+            setCartaSeleccionada(carta);
+            setPantalla('detalle');
+          }}
+        />
+      )}
+    </CartProvider>
   );
 }

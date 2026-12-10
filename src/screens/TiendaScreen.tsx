@@ -5,15 +5,17 @@ import { buscarCartas } from '../data/cartasService';
 import { CartaMagic, RarezaCarta } from '../types/carta';
 import Header from '../components/Header';
 import CartaItem from '../components/CartaItem';
+import CartButton from '../components/CartButton';
 import { tiendaStyles as styles } from '../styles/tienda.styles';
 
 const RAREZAS: (RarezaCarta | 'Todas')[] = ['Todas', 'Común', 'Infrecuente', 'Rara', 'Mítica'];
 
 interface TiendaProps {
   onVerDetalle: (carta: CartaMagic) => void;
+  onAbrirCarrito: () => void;
 }
 
-export default function TiendaScreen({ onVerDetalle }: TiendaProps) {
+export default function TiendaScreen({ onVerDetalle, onAbrirCarrito }: TiendaProps) {
   const [busqueda, setBusqueda] = useState<string>('');
   const [rareza, setRareza] = useState<RarezaCarta | 'Todas'>('Todas');
 
@@ -25,7 +27,11 @@ export default function TiendaScreen({ onVerDetalle }: TiendaProps) {
 
   return (
     <View style={styles.container}>
-      <Header titulo="Tienda Magic" subtitulo="Catálogo de cartas sueltas" />
+      <Header
+        titulo="Tienda Magic"
+        subtitulo="Catálogo de cartas sueltas"
+        derecha={<CartButton onPress={onAbrirCarrito} />}
+      />
       
       <View style={styles.controles}>
         <TextInput

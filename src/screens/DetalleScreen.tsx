@@ -2,15 +2,17 @@ import React from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { CartaMagic } from '../types/carta';
+import { useCart } from '../context/CartContext';
 import { detalleStyles as styles } from '../styles/detalle.styles';
 
 interface DetalleProps {
   carta: CartaMagic;
   onVolver: () => void;
-  onAdd: (carta: CartaMagic) => void;
 }
 
-export default function DetalleScreen({ carta, onVolver, onAdd }: DetalleProps) {
+export default function DetalleScreen({ carta, onVolver }: DetalleProps) {
+  const { agregarAlCarrito } = useCart();
+
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.botonVolver} onPress={onVolver}>
@@ -27,7 +29,13 @@ export default function DetalleScreen({ carta, onVolver, onAdd }: DetalleProps) 
 
       <Text style={styles.precio}>{carta.precio.toFixed(2)} €</Text>
 
-      <TouchableOpacity style={styles.botonAdd} onPress={() => onAdd(carta)}>
+      <TouchableOpacity
+        style={styles.botonAdd}
+        onPress={() => {
+          agregarAlCarrito(carta);
+          onVolver();
+        }}
+      >
         <Text style={styles.textoAdd}>+ Añadir al carrito</Text>
       </TouchableOpacity>
       <StatusBar style="light" />

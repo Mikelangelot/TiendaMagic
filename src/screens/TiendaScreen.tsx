@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { View, TextInput, ScrollView, TouchableOpacity, Text, FlatList, Alert } from 'react-native';
+import { View, TextInput, ScrollView, TouchableOpacity, Text, FlatList } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { buscarCartas } from '../data/cartasService';
 import { CartaMagic, RarezaCarta } from '../types/carta';
+import { useCart } from '../context/CartContext';
 import Header from '../components/Header';
 import CartaItem from '../components/CartaItem';
 import CartButton from '../components/CartButton';
@@ -18,12 +19,9 @@ interface TiendaProps {
 export default function TiendaScreen({ onVerDetalle, onAbrirCarrito }: TiendaProps) {
   const [busqueda, setBusqueda] = useState<string>('');
   const [rareza, setRareza] = useState<RarezaCarta | 'Todas'>('Todas');
+  const { agregarAlCarrito } = useCart();
 
   const cartasFiltradas = buscarCartas(busqueda, rareza);
-
-  const manejarCompraTemporal = (carta: CartaMagic) => {
-    Alert.alert('Carrito', `Has seleccionado: ${carta.nombre}`);
-  };
 
   return (
     <View style={styles.container}>
@@ -67,7 +65,7 @@ export default function TiendaScreen({ onVerDetalle, onAbrirCarrito }: TiendaPro
           <CartaItem
             carta={item}
             onPress={onVerDetalle}
-            onAdd={manejarCompraTemporal}
+            onAdd={agregarAlCarrito}
           />
         )}
       />

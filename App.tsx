@@ -1,70 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { 
-  StyleSheet, 
-  Text, 
-  View, 
-  ImageBackground 
-} from 'react-native';
+import SplashScreen from './src/screens/SplashScreen';
+import TiendaScreen from './src/screens/TiendaScreen';
 
 export default function App() {
-  // Estado para controlar si se está mostrando la pantalla de carga (true al iniciar)
   const [cargandoSplash, setCargandoSplash] = useState<boolean>(true);
 
   useEffect(() => {
-    // Configura un temporizador de 3000 milisegundos (3 segundos)
     const temporizador = setTimeout(() => {
-      setCargandoSplash(false); // Oculta la imagen y muestra la pantalla principal
+      setCargandoSplash(false);
     }, 3000);
 
-    // Limpia el temporizador si el componente se desmonta antes de tiempo
     return () => clearTimeout(temporizador);
   }, []);
 
-  // 1. Pantalla de entrada automática (se muestra durante 3 segundos)
   if (cargandoSplash) {
-    return (
-      <ImageBackground
-        source={require('./assets/Splash.png.jpg')}
-        style={styles.fondoPortada}
-        resizeMode="cover"
-      >
-        <StatusBar style="light" />
-      </ImageBackground>
-    );
+    return <SplashScreen />;
   }
 
-  // 2. Pantalla principal de la aplicación (aparece automáticamente después)
-  return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>Bienvenido a Tienda Magic</Text>
-      <Text style={styles.subtitulo}>La aplicación ha cargado correctamente.</Text>
-      <StatusBar style="light" />
-    </View>
-  );
+  return <TiendaScreen />;
 }
-
-const styles = StyleSheet.create({
-  fondoPortada: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
-  },
-  container: {
-    flex: 1,
-    backgroundColor: '#1e1e24',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  titulo: {
-    fontSize: 26,
-    fontWeight: 'bold',
-    color: '#d4af37',
-    marginBottom: 10,
-  },
-  subtitulo: {
-    fontSize: 16,
-    color: '#ffffff',
-  },
-});

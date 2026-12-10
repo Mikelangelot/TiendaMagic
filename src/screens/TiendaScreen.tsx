@@ -57,6 +57,12 @@ export default function TiendaScreen({ onVerDetalle, onAbrirCarrito }: TiendaPro
       </View>
 
       <FlatList
+      ListEmptyComponent={
+  <Text style={{ color: '#a0a0b0', textAlign: 'center', marginTop: 40, fontSize: 16 }}>
+    No se encontraron cartas con ese filtro.
+  </Text>
+}
+
         data={cartasFiltradas}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.lista}

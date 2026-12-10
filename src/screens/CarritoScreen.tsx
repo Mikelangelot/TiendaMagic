@@ -37,6 +37,7 @@ export default function CarritoScreen({ onVolver }: CarritoProps) {
       </View>
 
       <FlatList
+      ListEmptyComponent={<Text style={styles.vacio}>Tu carrito está vacío</Text>}
         data={items}
         keyExtractor={(item) => item.carta.id}
         renderItem={({ item }) => (

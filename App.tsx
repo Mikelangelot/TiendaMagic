@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Alert } from 'react-native';
 import { CartProvider } from './src/context/CartContext';
 import { CartaMagic } from './src/types/carta';
 import SplashScreen from './src/screens/SplashScreen';
 import TiendaScreen from './src/screens/TiendaScreen';
 import DetalleScreen from './src/screens/DetalleScreen';
+import CarritoScreen from './src/screens/CarritoScreen';
 
 export default function App() {
-  const [pantalla, setPantalla] = useState<'splash' | 'tienda' | 'detalle'>('splash');
+  const [pantalla, setPantalla] = useState<'splash' | 'tienda' | 'detalle' | 'carrito'>('splash');
   const [cartaSeleccionada, setCartaSeleccionada] = useState<CartaMagic | null>(null);
 
   useEffect(() => {
@@ -25,13 +25,16 @@ export default function App() {
         <DetalleScreen
           carta={cartaSeleccionada}
           onVolver={() => setPantalla('tienda')}
-          onAdd={(carta) => Alert.alert('Carrito', `Añadida: ${carta.nombre}`)}
         />
+      )}
+
+      {pantalla === 'carrito' && (
+        <CarritoScreen onVolver={() => setPantalla('tienda')} />
       )}
 
       {pantalla === 'tienda' && (
         <TiendaScreen
-          onAbrirCarrito={() => Alert.alert('Carrito', 'Abriendo carrito...')}
+          onAbrirCarrito={() => setPantalla('carrito')}
           onVerDetalle={(carta) => {
             setCartaSeleccionada(carta);
             setPantalla('detalle');
